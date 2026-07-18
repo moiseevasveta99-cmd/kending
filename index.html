@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дебетовые карты онлайн</title>
+  <meta name="description" content="Компактная витрина дебетовых карт с условиями, изображениями продуктов и кнопками для оформления.">
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #64748b;
+      --line: #dbe4ef;
+      --paper: #ffffff;
+      --soft: #f5f9fb;
+      --mint: #e1f6ea;
+      --green: #067a46;
+      --green-dark: #035f35;
+      --gold: #d7a642;
+      --blue: #1f5eff;
+      --radius: 8px;
+      font-family: Inter, Manrope, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 850;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--green-dark);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border-color: #94a3b8;
+      color: var(--ink);
+    }
+
+    .btn.secondary:hover {
+      background: #f7fbf8;
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    .hero {
+      padding: 76px 0 58px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(112deg, #fff 0%, #fff 43%, #eff9f3 43%, #f9fbff 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 520px;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 20px 0 18px;
+      font-size: clamp(42px, 5.1vw, 72px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 0 28px;
+      color: #475569;
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 710px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-left: 2px solid var(--green);
+      background: rgba(255, 255, 255, .78);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-stack {
+      position: relative;
+      min-height: 420px;
+    }
+
+    .product-card {
+      position: absolute;
+      overflow: hidden;
+      width: 286px;
+      height: 190px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(15, 23, 42, .08);
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 26px 60px rgba(15, 23, 42, .18);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 16px;
+    }
+
+    .product-card.one {
+      top: 18px;
+      right: 78px;
+      transform: rotate(8deg);
+    }
+
+    .product-card.two {
+      top: 132px;
+      left: 18px;
+      z-index: 2;
+      transform: rotate(-8deg);
+    }
+
+    .product-card.three {
+      right: 18px;
+      bottom: 8px;
+      transform: rotate(4deg);
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 3.2vw, 46px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .offers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .offer {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .offer.featured {
+      border-color: rgba(6, 122, 70, .38);
+      box-shadow: 0 18px 36px rgba(6, 122, 70, .12);
+    }
+
+    .offer-media {
+      min-height: 192px;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #f8fafc, #eef7f1);
+    }
+
+    .offer-media img {
+      width: min(260px, 96%);
+      height: 150px;
+      object-fit: contain;
+    }
+
+    .offer-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+    }
+
+    .bank {
+      margin-bottom: 8px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .offer h3 {
+      min-height: 60px;
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.18;
+    }
+
+    .summary {
+      min-height: 74px;
+      margin: 0 0 16px;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .terms {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .terms li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .terms strong {
+      max-width: 56%;
+      color: var(--ink);
+      text-align: right;
+      font-weight: 850;
+    }
+
+    .offer .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .steps {
+      border-block: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--line);
+    }
+
+    .step {
+      min-height: 170px;
+      padding: 24px;
+      background: white;
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      background: var(--mint);
+      color: var(--green-dark);
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta-band {
+      padding: 56px 0 70px;
+      background: #0f172a;
+      color: white;
+    }
+
+    .cta-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .cta-panel h2 {
+      max-width: 760px;
+    }
+
+    .cta-panel p {
+      max-width: 650px;
+      margin: 14px 0 0;
+      color: #cbd5e1;
+    }
+
+    .cta-panel .btn {
+      background: #22c55e;
+      color: #082f1c;
+    }
+
+    .footer {
+      padding: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-stack { min-height: 360px; }
+      .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-head, .cta-panel { display: block; }
+      .section-head p { margin-top: 14px; }
+      .cta-panel .btn { margin-top: 24px; }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 28px, 1180px); }
+      .hero { padding-top: 46px; }
+      .stats, .offers, .step-grid { grid-template-columns: 1fr; }
+      .hero-actions { display: grid; }
+      .btn { width: 100%; }
+      .product-card { width: 230px; height: 152px; }
+      .product-card.one { right: 0; }
+      .product-card.two { left: 0; top: 116px; }
+      .product-card.three { right: 8px; bottom: 20px; }
+      section { padding: 52px 0; }
+      .terms strong { max-width: 52%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="К началу страницы">
+        <span class="brand-mark">₽</span>
+        <span>Карты онлайн</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#offers">Карты</a>
+        <a href="#how">Как это работает</a>
+        <a href="#terms">Важно</a>
+      </nav>
+      <a class="btn" href="#offers">Выбрать карту</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <span class="eyebrow">Подбор дебетовых карт</span>
+          <h1>Дебетовые карты для покупок, кешбэка и удобной оплаты</h1>
+          <p>Сравните пять предложений: ОТП, ВТБ, Альфа-Банк и Т-Банк. На странице нет формы заявки — только кнопки-ссылки для перехода к оформлению.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#offers">Смотреть карты</a>
+            <a class="btn secondary" href="#how">Как это работает</a>
+          </div>
+          <div class="stats" aria-label="Ключевые преимущества">
+            <div class="stat"><strong>до 1 000 ₽</strong><span>кешбэк по акции ОТП</span></div>
+            <div class="stat"><strong>до 10%</strong><span>на все по акции ВТБ</span></div>
+            <div class="stat"><strong>0 форм</strong><span>только кнопки для оформления</span></div>
+          </div>
+        </div>
+
+        <div class="hero-stack" aria-hidden="true">
+          <div class="product-card one"><img src="https://agents.pampadu.ru/api/file/ViewFile?type=1&name=8415ce46-3ffb-463a-aec6-87fab715b3ab.jpg" alt=""></div>
+          <div class="product-card two"><img src="https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/karty/vtbpay/Karty_C_Stiker_2x.webp" alt=""></div>
+          <div class="product-card three"><img src="https://cdn.tbank.ru/static/pfa-multimedia/images/cf544fe8-5a23-4751-a970-2678316269e1.png" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offers">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Выберите карту</h2>
+          <p>Собрали предложения, где можно получить кешбэк, бонусы или бесплатное обслуживание. Посмотрите, какая карта подходит под ваши покупки, и переходите к оформлению в один клик.</p>
+        </div>
+
+        <div class="offers">
+          <article class="offer featured" id="offer-otp-cashback">
+            <div class="offer-media"><img src="https://agents.pampadu.ru/api/file/ViewFile?type=1&name=8415ce46-3ffb-463a-aec6-87fab715b3ab.jpg" alt="ОТП Банк - ОТП Карта с кешбэком 100%"></div>
+            <div class="offer-body">
+              <div class="bank">ОТП Банк</div>
+              <h3>ОТП Карта «Кешбэк 100%»</h3>
+              <p class="summary">Получите 1 000 ₽ кешбэка за покупку от 1 000 ₽ после оформления, активации и первой покупки.</p>
+              <ul class="terms">
+                <li><span>Акция</span><strong>15.04.2026–30.06.2026</strong></li>
+                <li><span>Кешбэк</span><strong>1 000 ₽</strong></li>
+                <li><span>Покупка</span><strong>от 1 000 ₽ за 30 дней</strong></li>
+                <li><span>Лимит кешбэка</span><strong>до 3 000 ₽/мес.</strong></li>
+              </ul>
+              <a class="btn" href="#offer-otp-cashback">Оформить карту</a>
+            </div>
+          </article>
+
+          <article class="offer" id="offer-vtb-sticker">
+            <div class="offer-media"><img src="https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/karty/vtbpay/Karty_C_Stiker_2x.webp" alt="ВТБ - платежный стикер"></div>
+            <div class="offer-body">
+              <div class="bank">ВТБ</div>
+              <h3>Платежный стикер</h3>
+              <p class="summary">Акция «Вернем рублями 10% на всё» для новых клиентов от 18 лет. Стикер можно получить курьером или в отделении.</p>
+              <ul class="terms">
+                <li><span>Акция</span><strong>15.06–31.07</strong></li>
+                <li><span>Кешбэк</span><strong>10% на всё, лимит 1 000 ₽</strong></li>
+                <li><span>Обслуживание</span><strong>0 ₽ от 10 000 ₽/мес.</strong></li>
+                <li><span>Если условий нет</span><strong>49 ₽/мес.</strong></li>
+                <li><span>Дополнительно</span><strong>до 50% у партнеров</strong></li>
+              </ul>
+              <a class="btn" href="#offer-vtb-sticker">Оформить стикер</a>
+            </div>
+          </article>
+
+          <article class="offer" id="offer-vtb-mir">
+            <div class="offer-media"><img src="https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/karty/debetovye/Karty_W_DebitCard_1x.webp" alt="ВТБ - дебетовая карта МИР"></div>
+            <div class="offer-body">
+              <div class="bank">ВТБ</div>
+              <h3>Дебетовая карта «МИР»</h3>
+              <p class="summary">Бесплатный выпуск и обслуживание без условий, кешбэк рублями и быстрая оплата смартфоном через ВТБ Pay.</p>
+              <ul class="terms">
+                <li><span>Обслуживание</span><strong>0 ₽ без условий</strong></li>
+                <li><span>ВТБ-Счет</span><strong>до 13,5%</strong></li>
+                <li><span>Кешбэк</span><strong>до 3 000 ₽/мес.</strong></li>
+                <li><span>Партнеры</span><strong>до 50% рублями</strong></li>
+                <li><span>Акции</span><strong>10% на всё, Яндекс Маркет до 50%</strong></li>
+              </ul>
+              <a class="btn" href="#offer-vtb-mir">Оформить карту</a>
+            </div>
+          </article>
+
+          <article class="offer" id="offer-alfa-orange">
+            <div class="offer-media"><img src="https://bankstoday.net/wp-content/uploads/2021/09/alfa-karta.png" alt="Альфа-Банк - обычная Альфа-Карта"></div>
+            <div class="offer-body">
+              <div class="bank">Альфа-Банк</div>
+              <h3>Апельсиновая карта</h3>
+              <p class="summary">Бесплатная дебетовая карта с кешбэком Апельсинками в Пятерочке и Перекрестке.</p>
+              <ul class="terms">
+                <li><span>Стоимость</span><strong>0 ₽ без условий</strong></li>
+                <li><span>Кешбэк</span><strong>до 7% в супермаркетах</strong></li>
+                <li><span>Курс</span><strong>1 ₽ = 10 Апельсинок</strong></li>
+                <li><span>Оплата бонусами</span><strong>до 100% чека</strong></li>
+              </ul>
+              <a class="btn" href="#offer-alfa-orange">Оформить карту</a>
+            </div>
+          </article>
+
+          <article class="offer" id="offer-tbank-black">
+            <div class="offer-media"><img src="https://cdn.tbank.ru/static/pfa-multimedia/images/cf544fe8-5a23-4751-a970-2678316269e1.png" alt="Т-Банк - дебетовая карта Black"></div>
+            <div class="offer-body">
+              <div class="bank">Т-Банк</div>
+              <h3>Black + 3 месяца Pro</h3>
+              <p class="summary">Дебетовая карта Black с кешбэком в рублях, любимыми категориями и бесплатной поддержкой 24/7.</p>
+              <ul class="terms">
+                <li><span>Кешбэк</span><strong>до 30% у партнеров</strong></li>
+                <li><span>Категории</span><strong>4 любимые до 15%</strong></li>
+                <li><span>Обслуживание</span><strong>0 ₽ от 50 000 ₽, иначе 99 ₽/мес.</strong></li>
+                <li><span>Снятие</span><strong>до 500 000 ₽ в банкоматах Т-Банка</strong></li>
+                <li><span>Переводы</span><strong>до 20 000 ₽ без комиссии</strong></li>
+              </ul>
+              <a class="btn" href="#offer-tbank-black">Оформить карту</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="steps">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Как это работает</h2>
+          <p>Одна карта редко дает максимум выгоды во всех сценариях. Разные банки запускают разные акции, поэтому разумно выбирать карту под конкретную покупку или привычную категорию расходов.</p>
+        </div>
+        <div class="step-grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Акции дают быстрый плюс</h3>
+            <p>Банки часто возвращают рубли за первое действие: оформление, активацию или покупку на заданную сумму.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Карты выгодны в разных местах</h3>
+            <p>Одна карта может быть сильнее в супермаркетах, другая — в транспорте, третья — у партнеров или на маркетплейсах.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Можно распределять покупки</h3>
+            <p>Если держать несколько бесплатных карт, можно выбирать оплату под категорию и не терять повышенный кешбэк.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Одна карта — не вся стратегия</h3>
+            <p>Использование только одной карты удобно, но часто оставляет бонусы, приветственные акции и лимиты кешбэка неиспользованными.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms" class="cta-band">
+      <div class="shell cta-panel">
+        <div>
+          <h2>Выбирайте карту под свою выгоду</h2>
+          <p>Перед оформлением сравните акции, лимиты кешбэка и стоимость обслуживания. Часто максимальная выгода получается не от одной универсальной карты, а от нескольких предложений под разные покупки.</p>
+        </div>
+        <a class="btn" href="#offers">Сравнить предложения</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      Информация на странице представлена в сокращенном виде. Перед оформлением проверьте актуальные сроки акций, лимиты кешбэка, стоимость обслуживания и требования банка.
+    </div>
+  </footer>
+</body>
+</html>
